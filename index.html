@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MedBase – Bibliothèque médicale</title>
+<meta name="claude:search" content="Bibliothèque de documents médicaux : on classe des PDF par rubriques (réanimation, anesthésie, échographie...), on les lit dans l'application et on retrouve n'importe quel mot grâce à une recherche plein texte avec extraits et numéros de page. Fonctionne hors ligne, style application de référence clinique.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg><span>MedBase</span></div>
+    <nav id="sections" aria-label="Rubriques"></nav>
+    <button id="addSection" class="ghost">+ Nouvelle rubrique</button>
+    <div class="sidefoot" id="stats"></div>
+  </aside>
+  <main>
+    <header>
+      <button id="menuBtn" class="icon" aria-label="Rubriques">☰</button>
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="Rechercher dans tous les documents (ex : noradrénaline sepsis)" autocomplete="off" aria-label="Recherche">
+      </div>
+      <button id="importBtn" class="primary">+ Ajouter des PDF</button>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+    </header>
+    <div id="progress" hidden><div id="bar"></div><span id="progressText"></span></div>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div id="reader" hidden>
+  <div class="rbar">
+    <button id="rClose" class="icon" aria-label="Fermer">←</button>
+    <div id="rTitle"></div>
+    <div class="rtools">
+      <button id="rPrev" class="icon" aria-label="Page précédente">‹</button>
+      <input id="rPage" type="number" min="1" value="1" aria-label="Page">
+      <span id="rCount"></span>
+      <button id="rNext" class="icon" aria-label="Page suivante">›</button>
+      <button id="rZoomOut" class="icon" aria-label="Zoom -">−</button>
+      <button id="rZoomIn" class="icon" aria-label="Zoom +">+</button>
+    </div>
+  </div>
+  <div id="rBody"></div>
+</div>
+
+<div id="dialogWrap" hidden><div id="dialog" role="dialog"></div></div>
+<div id="drop" hidden>Déposez vos PDF ici</div>
+<div id="toast" hidden></div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
